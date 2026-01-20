@@ -1,5 +1,6 @@
 # Dependencies - Node.js packages installed via npm
 node_modules/
+package-lock.json
 
 
 .env

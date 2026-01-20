@@ -1,0 +1,31 @@
+{
+  "name": "interactive-diagramming-platform",
+  "version": "1.0.0",
+  "description": "Interactive diagramming platform with real-time collaboration, multi-user support, WebSocket synchronization, and global undo/redo functionality",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "nodemon server/server.js",
+    "vercel-build": "echo 'Build completed'"
+  },
+  "keywords": [
+    "collaborative",
+    "diagramming",
+    "canvas",
+    "websocket",
+    "real-time",
+    "socket.io"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.6.1"
+  },
+  "engines": {
+    "node": ">=18.x"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}

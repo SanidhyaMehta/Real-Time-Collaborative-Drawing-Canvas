@@ -1,0 +1,627 @@
+
+/* GLOBAL STYLES & RESET */
+
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.welcome-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(52, 152, 219, 0.95), rgba(142, 68, 173, 0.95));
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.welcome-banner.hiding {
+  animation: slideOut 0.5s ease-in forwards;
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+.welcome-content {
+  background: white;
+  padding: 3rem;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  max-width: 500px;
+  width: 90%;
+  animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.2s backwards;
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.welcome-content h2 {
+  font-size: 2rem;
+  color: #2c3e50;
+  margin-bottom: 0.5rem;
+}
+
+.welcome-content p {
+  color: #7f8c8d;
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+}
+
+.welcome-form {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+#usernameInput {
+  flex: 1;
+  padding: 1rem 1.5rem;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+#usernameInput:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.join-btn {
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.join-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+}
+
+.join-btn:active {
+  transform: translateY(0);
+}
+
+.welcome-hint {
+  color: #95a5a6;
+  font-size: 0.85rem;
+}
+
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f5f5;
+  color: #333;
+  /* Dark text for readability */
+  height: 100vh;
+  /* Full viewport height */
+  overflow: hidden;
+  /* Prevent scrollbars on main page */
+}
+
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  /* Stack header, content, footer vertically */
+  height: 100vh;
+}
+
+.app-header {
+  background: #2c3e50;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  /* Space between title and status */
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  /* Subtle shadow for depth */
+}
+
+.app-header h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.connection-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #95a5a6;
+ 
+  animation: pulse 2s infinite;
+  
+}
+
+
+.status-dot.connected {
+  background: #2ecc71;
+  /* Green when connected */
+}
+
+.status-dot.disconnected {
+  background: #e74c3c;
+  /* Red when disconnected */
+}
+
+/* Pulse animation for status dot */
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+
+.main-content {
+  display: flex;
+  flex: 1;
+  /* Take remaining vertical space */
+  overflow: hidden;
+  /* Prevent scrollbars */
+  gap: 0;
+}
+
+.toolbar {
+  width: 250px;
+  background: white;
+  padding: 1.5rem;
+  border-right: 1px solid #ddd;
+  /* Separator from canvas */
+  overflow-y: auto;
+  /* Scrollable if content overflows */
+}
+
+.toolbar h3 {
+  margin-bottom: 1.5rem;
+  color: #2c3e50;
+  font-size: 1.2rem;
+}
+
+/* Tool group - each control section */
+.tool-group {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #eee;
+  /* Separator between groups */
+}
+
+.tool-group:last-child {
+  border-bottom: none;
+  /* No border on last group */
+}
+
+.tool-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+/* Button group - horizontal button layout */
+.button-group {
+  display: flex;
+  gap: 0.5rem;
+  /* Space between buttons */
+}
+
+/* Tool buttons (Brush, Eraser) */
+.tool-btn {
+  flex: 1;
+  /* Equal width */
+  padding: 0.6rem;
+  border: 2px solid #ddd;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.tool-btn:hover {
+  border-color: #3498db;
+  background: #f8f9fa;
+}
+
+/* Active tool button styling */
+.tool-btn.active {
+  background: #3498db;
+  /* Blue background */
+  color: white;
+  border-color: #3498db;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 0.6rem;
+  border: 2px solid #ddd;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+  background: #f8f9fa;
+  border-color: #3498db;
+}
+
+/* Danger button variant (Clear canvas) */
+.action-btn.danger {
+  width: 100%;
+  /* Full width */
+  border-color: #e74c3c;
+  /* Red border */
+  color: #e74c3c;
+}
+
+.action-btn.danger:hover {
+  background: #e74c3c;
+  color: white;
+}
+
+/* Color picker input */
+#colorPicker {
+  width: 100%;
+  height: 40px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Color display text - shows hex value */
+#colorDisplay {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: monospace;
+  /* Monospace for hex code */
+  font-size: 0.85rem;
+  color: #666;
+  text-align: center;
+}
+
+/* Stroke width slider */
+#strokeWidth {
+  width: 100%;
+  cursor: pointer;
+}
+
+
+.canvas-container {
+  flex: 1;
+  /* Take remaining horizontal space */
+  display: flex;
+  justify-content: center;
+  /* Center canvas horizontally */
+  align-items: center;
+  background: #e9ecef;
+  position: relative;
+  overflow: hidden;
+}
+
+#drawingCanvas {
+  background: white;
+  /* White canvas background */
+  cursor: crosshair;
+  /* Crosshair cursor for drawing */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid #ddd;
+}
+
+.cursor-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.remote-cursor {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  transition: all 0.1s ease;
+}
+
+.cursor-label {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  margin-top: 15px;
+  margin-left: -20px;
+}
+
+
+.sidebar {
+  width: 250px;
+  /* Fixed width */
+  background: white;
+  padding: 1.5rem;
+  border-left: 1px solid #ddd;
+  /* Separator from canvas */
+  overflow-y: auto;
+  /* Scrollable if many users */
+}
+
+.sidebar h3 {
+  margin-bottom: 1rem;
+  color: #2c3e50;
+  font-size: 1.2rem;
+}
+
+/* User list styling */
+.user-list {
+  list-style: none;
+  /* Remove default bullets */
+  padding: 0;
+  margin: 0;
+}
+
+.user-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem;
+  margin-bottom: 0.5rem;
+  background: #f8f9fa;
+  border-radius: 6px;
+  border-left: 3px solid transparent;
+}
+
+.user-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  /* Don't shrink */
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Username text */
+.user-name {
+  font-size: 0.9rem;
+  color: #555;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-list li.current-user {
+  background: #e3f2fd;
+  border-left-color: #2196f3;
+}
+
+.user-list li.current-user .user-name {
+  font-weight: 600;
+  color: #2196f3;
+}
+
+/* Room information section */
+.room-info {
+  margin-top: 2rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 6px;
+  border-left: 3px solid #3498db;
+}
+
+.room-info h4 {
+  margin-bottom: 0.5rem;
+  color: #2c3e50;
+  font-size: 1rem;
+}
+
+.room-info p {
+  font-family: monospace;
+  color: #3498db;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.room-info small {
+  color: #666;
+  font-size: 0.8rem;
+}
+
+.app-footer {
+  background: white;
+  padding: 0.75rem 2rem;
+  border-top: 1px solid #ddd;
+  text-align: center;
+}
+
+.app-footer p {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.app-footer strong {
+  color: #3498db;
+}
+
+
+/* Tablet and smaller screens */
+@media (max-width: 1024px) {
+
+  .toolbar,
+  .sidebar {
+    width: 200px;
+    /* Narrower sidebars */
+  }
+
+  .app-header h1 {
+    font-size: 1.2rem;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .main-content {
+    flex-direction: column;
+  }
+
+  .toolbar,
+  .sidebar {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .canvas-container {
+    min-height: 400px;
+    /* Minimum height on mobile */
+  }
+}
+
+
+.user-cursor {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1000;
+  transform: translate(-50%, -50%);
+  
+  transition: all 0.1s linear;
+}
+
+
+.cursor-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.4);
+  position: relative;
+}
+
+
+.user-cursor .cursor-label {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+
+.notification {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  padding: 1rem 1.5rem;
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-left: 4px solid #3498db;
+  z-index: 2000;
+  /* Above everything */
+  max-width: 300px;
+  transform: translateX(400px);
+  /* Start off-screen */
+  opacity: 0;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+
+.notification.show {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+
+.notification-info {
+  border-left-color: #3498db;
+}
+
+.notification-success {
+  border-left-color: #2ecc71;
+}
+
+.notification-warning {
+  border-left-color: #f39c12;
+}
+
+.notification-error {
+  border-left-color: #e74c3c;
+}

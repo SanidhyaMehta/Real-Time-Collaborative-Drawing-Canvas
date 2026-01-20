@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Diagramming Platform</title>
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="welcomeBanner" class="welcome-banner">
+    <div class="welcome-content">
+      <h2>🖌️ Welcome to Interactive Diagramming Platform</h2>
+      <p>Enter your name to start collaborating</p>
+      <div class="welcome-form">
+        <input type="text" id="usernameInput" placeholder="Your name..." maxlength="20" autocomplete="off" />
+        <button id="joinButton" class="join-btn">Join Canvas</button>
+      </div>
+      <small class="welcome-hint">Press Enter or click Join to continue</small>
+    </div>
+  </div>
+
+  <div class="app-container">
+
+    <header class="app-header">
+      <h1>🖌️ Interactive Diagramming Platform</h1>
+      <div class="connection-status" id="connectionStatus">
+        <span class="status-dot"></span>
+        <span class="status-text">Connecting...</span>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <aside class="toolbar">
+        <h3>Tools</h3>
+
+        <div class="tool-group">
+          <label>Drawing Tool:</label>
+          <div class="button-group">
+            <button id="brushTool" class="tool-btn active" title="Brush">
+              ✏️ Brush
+            </button>
+            <button id="eraserTool" class="tool-btn" title="Eraser">
+              🧹 Eraser
+            </button>
+          </div>
+        </div>
+
+        <div class="tool-group">
+          <label for="colorPicker">Color:</label>
+          <input type="color" id="colorPicker" value="#000000" title="Pick a color">
+          <span id="colorDisplay">#000000</span>
+        </div>
+
+        <div class="tool-group">
+          <label for="strokeWidth">Brush Size: <span id="strokeWidthValue">3</span>px</label>
+          <input type="range" id="strokeWidth" min="1" max="20" value="3" title="Adjust brush size">
+        </div>
+
+        <!-- Undo/Redo Controls -->
+        <div class="tool-group">
+          <label>History:</label>
+          <div class="button-group">
+            <!-- Undo button -->
+            <button id="undoBtn" class="action-btn" title="Undo (Ctrl+Z)">
+              ↶ Undo
+            </button>
+            <!-- Redo button -->
+            <button id="redoBtn" class="action-btn" title="Redo (Ctrl+Y)">
+              ↷ Redo
+            </button>
+          </div>
+        </div>
+
+        <div class="tool-group">
+          <button id="clearBtn" class="action-btn danger" title="Clear entire canvas">
+            🗑️ Clear Canvas
+          </button>
+        </div>
+      </aside>
+
+      <main class="canvas-container">
+        <canvas id="drawingCanvas"></canvas>
+
+
+        <div id="cursorOverlay" class="cursor-overlay"></div>
+      </main>
+
+      <aside class="sidebar">
+        <h3>Online Users</h3>
+        <ul id="userList" class="user-list">
+          <!-- Example structure (filled by JS):
+          <li>
+            <span class="user-color" style="background: #ff0000"></span>
+            <span class="user-name">User 1234</span>
+          </li>
+          -->
+        </ul>
+
+        <!-- Room Information -->
+        <!-- <div class="room-info">
+          <h4>Current Room</h4>
+          <p id="roomName">default</p>
+          <small>Share the URL to invite others</small>
+        </div> -->
+      </aside>
+    </div>
+
+    <footer class="app-footer">
+      <p>
+        💡 <strong>Tip:</strong> Open multiple tabs to test collaboration
+        | Use ?room=yourRoomName in URL to create separate rooms
+      </p>
+    </footer>
+  </div>
+
+  <!-- Socket.io client library - -->
+  <script src="/socket.io/socket.io.js"></script>
+
+  <script src="canvas.js"></script>
+
+  <script src="websocket.js"></script>
+
+  <script src="main.js"></script>
+</body>
+
+</html>

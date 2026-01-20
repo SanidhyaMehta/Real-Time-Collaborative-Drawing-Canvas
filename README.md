@@ -37,23 +37,8 @@ A real-time collaborative diagramming platform built with HTML5 Canvas, Node.js,
    http://localhost:3000
    ```
 
-### Deploy to Vercel
 
-See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed deployment instructions.
 
-**Quick Deploy:**
-```bash
-# 1. Push to GitHub
-git init
-git add .
-git commit -m "Initial commit"
-git push origin main
-
-# 2. Deploy to Vercel
-# - Go to vercel.com
-# - Import your repository
-# - Click Deploy
-```
 
 ## 📁 Project Structure
 
@@ -115,12 +100,3 @@ Each room has its own isolated canvas and users.
 
 Contributions welcome! Feel free to submit issues and pull requests.
 
-## 📄 License
-
-MIT License - feel free to use this project for learning or production!
-
-
-
----
-
-**Made for Vercel** ▲
